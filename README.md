@@ -30,8 +30,23 @@ button on the finale.
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 - [Framer Motion](https://www.framer.com/motion/) for transitions and emotional beats
 - Web Audio API for the synthesized heartbeat/breath (no audio files)
-- Images pulled live from `loremflickr` / `picsum.photos`, with a generated
-  gradient fallback so grids never break offline
+- Images are bundled locally under `public/img/` and served from the app's own
+  origin, so they always load instantly, work offline, and match their labels.
+  A generated gradient fallback covers any missing file.
+
+## Images
+
+Every grid image is listed in `src/data/images.manifest.json` (id → keyword).
+The photos are downloaded once into `public/img/<id>.jpg` and committed to the
+repo, so the app never depends on a third-party image host at runtime.
+
+To re-fetch or refresh them (real Creative Commons photos via the Openverse
+API, with a `picsum.photos` fallback):
+
+```bash
+npm run fetch-images          # fills in any missing images
+npm run fetch-images -- --force   # re-download everything
+```
 
 ## Getting started
 

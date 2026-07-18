@@ -1,23 +1,33 @@
+import manifest from "./images.manifest.json";
+import type { Tile } from "../types";
+
 /**
  * Image sourcing.
  *
- * We pull real photos from the internet so the CAPTCHA feels authentic:
- *  - loremflickr.com  -> keyword based photos (traffic lights, faces, homes…)
- *  - picsum.photos    -> stable abstract/random photography
+ * Images are bundled locally under `public/img/<id>.jpg` and served from the
+ * app's own origin, so they always load instantly, work offline, and reliably
+ * match their labels. The photos are fetched once (at setup) by
+ * `scripts/fetch-images.mjs`, which reads the same `images.manifest.json`.
  *
- * Every url uses a fixed "lock"/seed so a given tile always shows the same
- * image across renders (important once tiles start to mean something).
- * If a remote image fails to load, the <TileImage> component falls back to a
- * generated gradient so the grid never breaks.
+ * If a local file is ever missing, <TileImage> falls back to a generated
+ * gradient so a grid never breaks.
  */
 
-export function flickr(keywords: string, lock: number, size = 300): string {
-  const kw = encodeURIComponent(keywords);
-  return `https://loremflickr.com/${size}/${size}/${kw}?lock=${lock}`;
-}
+type ManifestEntry = { q: string; alt: string; correct?: boolean };
+const entries = manifest as Record<string, ManifestEntry>;
 
-export function picsum(seed: number | string, size = 300): string {
-  return `https://picsum.photos/seed/${seed}/${size}/${size}`;
+/** Build a tile from a manifest id (e.g. "tl1"). */
+export function img(id: string): Tile {
+  const m = entries[id];
+  if (!m) {
+    // authoring guard: surfaces a typo'd id as a visible gradient tile
+    return { src: "", alt: id };
+  }
+  return {
+    src: `${import.meta.env.BASE_URL}img/${id}.jpg`,
+    alt: m.alt,
+    correct: m.correct ?? false,
+  };
 }
 
 /** deterministic pastel-ish gradient fallback from any string */

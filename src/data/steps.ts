@@ -1,5 +1,5 @@
-import type { Step, Tile } from "../types";
-import { flickr, picsum } from "./images";
+import type { Step } from "../types";
+import { img } from "./images";
 
 /**
  * The authored experience.
@@ -14,18 +14,6 @@ import { flickr, picsum } from "./images";
  *   5  The system doubts you (breakdown + glitch)
  *   6  Revelation / release
  */
-
-let lock = 1000;
-const t = (keywords: string, alt: string, correct = false): Tile => ({
-  src: flickr(keywords, lock++),
-  alt,
-  correct,
-});
-const abstract = (alt: string, correct = false): Tile => ({
-  src: picsum(lock++),
-  alt,
-  correct,
-});
 
 export const steps: Step[] = [
   /* ---------------------------------------------------------------- */
@@ -55,15 +43,15 @@ export const steps: Step[] = [
     verifyMode: "correct",
     progressLabel: "Step 1 of 3",
     tiles: [
-      t("traffic,light", "traffic light", true),
-      t("street,road", "empty street"),
-      t("traffic,light,city", "traffic light", true),
-      t("car,road", "parked car"),
-      t("traffic,signal", "traffic signal", true),
-      t("building,city", "office building"),
-      t("crosswalk,street", "crosswalk"),
-      t("traffic,light,night", "traffic light", true),
-      t("tree,park", "park tree"),
+      img("tl1"),
+      img("tl2"),
+      img("tl3"),
+      img("tl4"),
+      img("tl5"),
+      img("tl6"),
+      img("tl7"),
+      img("tl8"),
+      img("tl9"),
     ],
   },
   {
@@ -77,15 +65,15 @@ export const steps: Step[] = [
     verifyMode: "correct",
     progressLabel: "Step 2 of 3",
     tiles: [
-      t("crosswalk", "crosswalk", true),
-      t("bus,city", "city bus"),
-      t("crosswalk,people", "crosswalk", true),
-      t("bicycle,street", "bicycle"),
-      t("zebra,crossing", "zebra crossing", true),
-      t("shop,store", "storefront"),
-      t("crosswalk,road", "crosswalk", true),
-      t("streetlight", "street light"),
-      t("sidewalk", "sidewalk"),
+      img("cw1"),
+      img("cw2"),
+      img("cw3"),
+      img("cw4"),
+      img("cw5"),
+      img("cw6"),
+      img("cw7"),
+      img("cw8"),
+      img("cw9"),
     ],
   },
   {
@@ -116,15 +104,15 @@ export const steps: Step[] = [
     recordKey: "human-tiles",
     progressLabel: "Verifying • 1 of 3",
     tiles: [
-      t("mannequin", "shop mannequin"),
-      t("statue,marble", "marble statue"),
-      t("portrait,face", "a face"),
-      t("doll,porcelain", "porcelain doll"),
-      t("wax,museum", "wax figure"),
-      t("portrait,person", "a face"),
-      t("robot,android", "android"),
-      t("crowd,blurred", "blurred crowd"),
-      t("reflection,mirror", "a reflection"),
+      img("hu1"),
+      img("hu2"),
+      img("hu3"),
+      img("hu4"),
+      img("hu5"),
+      img("hu6"),
+      img("hu7"),
+      img("hu8"),
+      img("hu9"),
     ],
   },
   {
@@ -139,15 +127,15 @@ export const steps: Step[] = [
     recordKey: "warm-tiles",
     progressLabel: "Verifying • 2 of 3",
     tiles: [
-      t("fireplace", "a fireplace"),
-      t("snow,cold", "snow"),
-      t("sunlight,window", "sunlight through a window"),
-      t("hospital,hallway", "empty hallway"),
-      t("blanket,bed", "a bed"),
-      t("neon,night", "neon at night"),
-      t("coffee,morning", "morning coffee"),
-      t("parking,lot", "a parking lot"),
-      t("hands,holding", "held hands"),
+      img("wa1"),
+      img("wa2"),
+      img("wa3"),
+      img("wa4"),
+      img("wa5"),
+      img("wa6"),
+      img("wa7"),
+      img("wa8"),
+      img("wa9"),
     ],
   },
   {
@@ -162,15 +150,15 @@ export const steps: Step[] = [
     recordKey: "lonely-tiles",
     progressLabel: "Verifying • 3 of 3",
     tiles: [
-      t("person,window,rain", "figure at a window"),
-      t("party,crowd", "a crowd"),
-      t("empty,bench", "an empty bench"),
-      t("phone,night,person", "someone on a phone"),
-      t("beach,sunset,alone", "someone at the shore"),
-      t("subway,commute", "a commuter"),
-      t("dinner,table,one", "a table set for one"),
-      t("city,lights,window", "a lit window"),
-      abstract("static"),
+      img("lo1"),
+      img("lo2"),
+      img("lo3"),
+      img("lo4"),
+      img("lo5"),
+      img("lo6"),
+      img("lo7"),
+      img("lo8"),
+      img("lo9"),
     ],
   },
 
@@ -265,15 +253,15 @@ export const steps: Step[] = [
     verifyMode: "any",
     recordKey: "home-tiles",
     tiles: [
-      t("kitchen,old", "a kitchen"),
-      t("suburb,street", "a street"),
-      t("window,curtain", "a window"),
-      t("staircase,house", "a staircase"),
-      t("garden,backyard", "a backyard"),
-      t("apartment,city", "an apartment"),
-      t("field,countryside", "an open field"),
-      t("door,entrance", "a front door"),
-      abstract("nowhere"),
+      img("ho1"),
+      img("ho2"),
+      img("ho3"),
+      img("ho4"),
+      img("ho5"),
+      img("ho6"),
+      img("ho7"),
+      img("ho8"),
+      img("ho9"),
     ],
   },
   {
@@ -288,15 +276,15 @@ export const steps: Step[] = [
     recordKey: "saddest",
     buttonLabel: "That one",
     tiles: [
-      t("balloon,sky", "a balloon"),
-      t("empty,swing", "an empty swing"),
-      t("old,photograph", "an old photo"),
-      t("goodbye,station", "a train station"),
-      t("wilted,flower", "a wilting flower"),
-      t("phone,unanswered", "a phone"),
-      t("hospital,window", "a window"),
-      t("shoes,child", "small shoes"),
-      t("empty,chair", "an empty chair"),
+      img("sa1"),
+      img("sa2"),
+      img("sa3"),
+      img("sa4"),
+      img("sa5"),
+      img("sa6"),
+      img("sa7"),
+      img("sa8"),
+      img("sa9"),
     ],
   },
   {
